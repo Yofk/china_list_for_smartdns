@@ -80,7 +80,19 @@ jobs:
         convert_list "ads.list" "ads.smartdns.conf" "#" "none" "-address #"
 
         # =======================================================
-        # 3. 处理国外/特定列表 (走 gfw 组，关闭测速，防污染)
+        # 3. 处理 AI / TikTok 列表 (走 ai 组，经代理出口解析)
+        # =======================================================
+        # 说明：这两个列表的域名统一交给 ai 组，由 sing-box 的 socks5 入站
+        #       按 inbound 分流到 🤖纯净 出口，与 sing-box 侧 ai/tiktok
+        #       rule_set 指向 🤖纯净 保持一致。
+        # 不开测速：结果来自代理出口，本地测速无意义且会拖慢首包。
+        # 注意：DOMAIN-KEYWORD 规则会被下面的 grep 过滤掉——SmartDNS 48.4
+        #       不支持 keyword:/regexp: 匹配，只能用 DOMAIN / DOMAIN-SUFFIX。
+        convert_list "ai.list" "ai.smartdns.conf" "ai"
+        convert_list "tiktok.list" "tiktok.smartdns.conf" "ai"
+
+        # =======================================================
+        # 4. 处理国外/特定列表 (走 gfw 组，关闭测速，防污染)
         # =======================================================
         # 你可以根据 DustinWin 仓库里实际的文件名添加更多
         #convert_list "gfw.list" "gfw.smartdns.conf" "gfw" "none" ""
